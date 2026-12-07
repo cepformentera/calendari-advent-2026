@@ -373,6 +373,8 @@ sl.addEventListener('input',function(){avui=+sl.value;document.getElementById('s
 var provaOn=/[?&]prova\b/.test(location.search);
 if(!provaOn){document.querySelector('.prova').hidden=true;avui=realDay()}else{avui=+sl.value}
 sl.value=avui;document.getElementById('simout').textContent=avui;pinta(); compteEnrere();
+function obreHash(){var m=/^#dia-(\d{1,2})$/.exec(location.hash);if(!m)return;var n=+m[1];if(n<1||n>24)return;var b=graella.querySelector('.porta[data-n="'+n+'"]');if(b)ultim=b;if(n<=avui)obre(n);else avis("Aquest regal s'obre l'"+n+" de desembre.")}
+obreHash();window.addEventListener('hashchange',obreHash);
 </script>
 <a class="cep-web" href="https://cepformentera.github.io/web/">Web del CEP &rarr;</a>
 <style>.cep-web{position:fixed;right:16px;top:14px;z-index:9;background:#1B2730;color:#fff;font:600 15px/1 Archivo,Arial,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}.cep-web:hover,.cep-web:focus-visible{background:#0B3F85;outline:2px solid #E6CB4A;outline-offset:2px}</style>
