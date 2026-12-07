@@ -169,7 +169,7 @@ h1 span{color:var(--or-clar)}
         <circle cx="60" cy="60" r="30" fill="#0B3F85" stroke="#08306A" stroke-opacity=".35" stroke-width="2"/>
         <g stroke="#B79E22" stroke-width="3" fill="none" opacity=".9"><path d="M60 6 Q64 0 70 6"/><path d="M60 114 Q56 120 50 114"/></g>
       </svg>
-      <span class="boia-num" id="boia-num">27</span>
+      <span class="boia-num" id="boia-num"></span>
       <span class="boia-txt" id="boia-txt">dies per a Nadal</span>
     </div>
     </div>
@@ -207,7 +207,7 @@ h1 span{color:var(--or-clar)}
   </article>
 </div>
 
-<div class="prova">
+<div class="prova" hidden>
   <label for="simdia">Prova: avui és el</label>
   <input type="range" id="simdia" min="0" max="24" value="8">
   <output id="simout" for="simdia">8</output>
@@ -366,7 +366,7 @@ document.getElementById('peca-tanca').addEventListener('click',tanca);
 vel.addEventListener('click',function(e){if(e.target===vel)tanca()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&vel.classList.contains('visible'))tanca()});
 (function(){var n=document.getElementById('neu'),h='';for(var i=0;i<64;i++){var b=i%2===0,s=b?(6+Math.round(Math.random()*14)):(4+Math.round(Math.random()*12));h+='<i'+(b?' class="b"':'')+' style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;opacity:'+(.4+Math.random()*.5).toFixed(2)+';animation-duration:'+(14+Math.random()*18).toFixed(1)+'s;animation-delay:-'+(Math.random()*30).toFixed(1)+'s;--dx:'+(Math.round(Math.random()*60-30))+'px"></i>'}n.innerHTML=h})();
-function dies(){var r=new Date(),nad=new Date(2026,11,25),per=avui>0?(25-avui):Math.max(0,Math.ceil((nad-new Date(r.getFullYear(),r.getMonth(),r.getDate()))/864e5));return per}
+function dies(){var r=new Date(),nad=new Date(2026,11,25);if(!/[?&]prova\b/.test(location.search)&&new Date(r.getFullYear(),r.getMonth(),r.getDate())>=nad)return 0;var per=avui>0?(25-avui):Math.max(0,Math.ceil((nad-new Date(r.getFullYear(),r.getMonth(),r.getDate()))/864e5));return per}
 function compteEnrere(){var d=dies(),nm=document.getElementById('boia-num'),tx=document.getElementById('boia-txt');if(d<=0){nm.textContent='';tx.textContent='Bon Nadal!';return}nm.textContent=d;tx.textContent=d===1?'dia per a Nadal':'dies per a Nadal'}
 var sl=document.getElementById('simdia');
 sl.addEventListener('input',function(){avui=+sl.value;document.getElementById('simout').textContent=avui;pinta();compteEnrere()});
@@ -374,5 +374,7 @@ var provaOn=/[?&]prova\b/.test(location.search);
 if(!provaOn){document.querySelector('.prova').hidden=true;avui=realDay()}else{avui=+sl.value}
 sl.value=avui;document.getElementById('simout').textContent=avui;pinta(); compteEnrere();
 </script>
+<a class="cep-web" href="https://cepformentera.github.io/web/">Web del CEP &rarr;</a>
+<style>.cep-web{position:fixed;right:16px;top:14px;z-index:9;background:#1B2730;color:#fff;font:600 15px/1 Archivo,Arial,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}.cep-web:hover,.cep-web:focus-visible{background:#0B3F85;outline:2px solid #E6CB4A;outline-offset:2px}</style>
 </body>
 </html>
