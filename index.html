@@ -414,6 +414,7 @@ function obreHash(){var m=/^#dia-(\d{1,2})$/.exec(location.hash);if(!m)return;va
 obreHash();window.addEventListener('hashchange',obreHash);
 </script>
 <a class="cep-web" href="https://cepformentera.github.io/web/">Web del CEP &rarr;</a>
+<script>if(window.top!==window.self){document.querySelector('.cep-web').hidden=true}</script>
 <style>.cep-web{position:fixed;right:16px;top:14px;z-index:9;background:#1B2730;color:#fff;font:600 15px/1 Archivo,Arial,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}.cep-web:hover,.cep-web:focus-visible{background:#0B3F85;outline:2px solid #E6CB4A;outline-offset:2px}</style>
 </body>
 </html>
